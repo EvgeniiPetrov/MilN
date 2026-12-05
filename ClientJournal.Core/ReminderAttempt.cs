@@ -20,7 +20,7 @@ namespace ClientJournal.Core
         // Если номер или телефон сменятся, останется инфо, какое сообщение подготовлено
         [StringLength(20, ErrorMessage = "Длинна поля должна быть не более 20 символов")]
         public string PhoneSnapshot { get; set; } = string.Empty;
-        [StringLength(100, ErrorMessage = "Длинна поля должна быть не более 100 символов")]
+        [StringLength(500, ErrorMessage = "Длинна поля должна быть не более 500 символов")]
         public string MessageSnapshot { get; set; } = string.Empty;
         public ReminderState State { get; set; }
         public DateTime? UserConfirmedAt { get; set; }
