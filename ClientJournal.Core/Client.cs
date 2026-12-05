@@ -13,7 +13,7 @@ namespace ClientJournal.Core
         [StringLength(500, ErrorMessage = "Длинна поля не более 500 символов")]
         public string? Notes { get; set; }
         public DateTime? DateOfBirth {  get; set; }
-        public bool SmsConcent { get; set; }
+        public bool SmsConsent { get; set; }
         public List<Appointment> Appointments { get; set; } = new();
 
     }
