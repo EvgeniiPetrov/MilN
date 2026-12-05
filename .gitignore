@@ -1,0 +1,77 @@
+﻿# Project exclude paths
+/MilN/wwwroot/lib/bootstrap/dist/
+# Binaries и сборки
+**/bin/
+**/obj/
+*.dll
+*.exe
+*.pdb
+*.xml
+
+# NuGet пакеты (локальные копии)
+/packages/
+/nuget/
+
+# Временные и служебные файлы .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Результаты тестов и покрытия
+TestResults/
+coverage/
+*.testlog
+
+# Файлы IDE
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+_ReSharper.*
+*.iml
+
+## VS Code
+.vscode/
+
+# Локальные настройки и секреты
+local.settings.json
+appsettings.Development.json
+secrets.json
+*.env
+*.key
+*.pem
+
+# macOS / Windows / Linux системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Резервные и временные файлы редакторов
+*~
+*.bak
+*.swp
+*.tmp
+
+# MAUI-специфичные папки (сборки под разные платформы)
+**/Platforms/Android/bin/
+**/Platforms/Android/obj/
+**/Platforms/iOS/bin/
+**/Platforms/iOS/obj/
+**/Platforms/Windows/bin/
+**/Platforms/Windows/obj/
+**/Platforms/Tizen/bin/
+**/Platforms/Tizen/obj/
+
+# Если используете dotnet workload (кэши ворклоадов)
+/workloads/
+
+# Пакеты и логи сборки MAUI
+**/bin-debug/
+**/bin-release/
+**/temp/

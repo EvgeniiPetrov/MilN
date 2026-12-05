@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ClientJournal.App/ClientJournal.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="ClientJournal.Core/ClientJournal.Core.csproj" />
+  <Project Path="ClientJournal.Infrastructure/ClientJournal.Infrastructure.csproj" />
+</Solution>
