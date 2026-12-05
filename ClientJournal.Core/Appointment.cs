@@ -13,7 +13,7 @@ namespace ClientJournal.Core
     {
         public int Id { get; set; }
         public int ClientId { get; set; }
-        public Client Client { get; set; } = null;
+        public required Client Client { get; set; }
         public DateTime StartAt {  get; set; }
         public int DurationMin { get; set; }
         public AppointmentStatus Status { get; set; } = AppointmentStatus.Planed;
