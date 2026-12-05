@@ -23,6 +23,6 @@ namespace ClientJournal.Core
         [StringLength(100, ErrorMessage = "Длинна поля должна быть не более 100 символов")]
         public string MessageSnapshot { get; set; } = string.Empty;
         public ReminderState State { get; set; }
-        public DateTime UserConfirmedAt { get; set; }
+        public DateTime? UserConfirmedAt { get; set; }
     }    
 }
