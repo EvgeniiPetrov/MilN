@@ -17,6 +17,10 @@ namespace ClientJournal.Infrastructure
         {
             builder.Entity<Client>().Property(x => x.Name).IsRequired().HasMaxLength(50);
             builder.Entity<Client>().Property(x => x.PhoneNumber).IsRequired().HasMaxLength(20);
+            builder.Entity<Client>().Property(x => x.Notes).HasMaxLength(500);
+            builder.Entity<Appointment>().Property(x => x.Notes).HasMaxLength(500);
+            builder.Entity<ReminderAttempt>().Property(x => x.PhoneSnapshot).HasMaxLength(20);
+            builder.Entity<ReminderAttempt>().Property(x => x.MessageSnapshot).HasMaxLength(500);
             builder.Entity<Appointment>()
                 .HasOne(a => a.Client).WithMany(c => c.Appointments)
                 .HasForeignKey(a => a.ClientId).OnDelete(DeleteBehavior.Restrict);
