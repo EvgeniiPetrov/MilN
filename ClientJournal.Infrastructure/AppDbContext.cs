@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ClientJournal.Core;
+﻿using ClientJournal.Core;
 using Microsoft.EntityFrameworkCore;
 
 
