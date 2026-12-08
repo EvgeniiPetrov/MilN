@@ -14,9 +14,6 @@ namespace ClientJournal.App
             optionsBuilder.UseSqlite($"Data Source={dbPath}");
             using (var tempContext = new AppDbContext(optionsBuilder.Options))
             {
-                // ⭐️ САМАЯ БЕЗОПАСНАЯ ТЕСТОВАЯ КОМАНДА:
-                // Просто вызываем MigrateAsync(). Он проверит и обновит схему, не теряя данные.
-                // ВНИМАНИЕ: Это нужно делать ОДИН РАЗ при первом запуске после добавления миграции!
                 try
                 {
                     // Вызываем здесь (в CreateMauiApp), чтобы гарантировать запуск до сервисов.
