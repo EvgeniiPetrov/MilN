@@ -8,7 +8,6 @@ namespace ClientJournal.App
     {
         public static MauiApp CreateMauiApp()
         {
-            // await DatabaseInitializer.InitializeDatabaseAsync();
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "client_journal.db");
             Console.WriteLine(dbPath);
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
