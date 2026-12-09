@@ -26,7 +26,6 @@ namespace ClientJournal.Infrastructure
             builder.Entity<ReminderAttempt>()
                 .HasOne(x => x.Appointment).WithMany(c => c.ReminderAttempts)
                 .HasForeignKey(x => x.AppointmentId).OnDelete(DeleteBehavior.Cascade);
-            // base.OnModelCreating(modelBuilder);
         }
     }
 }
