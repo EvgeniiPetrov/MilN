@@ -2,17 +2,32 @@
 
 namespace ClientJournal.Infrastructure;
 
-public sealed class DatabaseHealthService(IDbContextFactory<AppDbContext> factory)
+public sealed record DatabaseHealthResult(bool Success, string Message);
+
+public sealed class DatabaseHealthService
 {
-   public async Task<(bool Success, string Message)> AsyncCheck()
+   private readonly IDbContextFactory<AppDbContext> _factory;
+   
+   public DatabaseHealthService(IDbContextFactory<AppDbContext> factory)
+   {  
+      _factory = factory;
+   }
+   public async Task<DatabaseHealthResult> AsyncCheck(CancellationToken cancellationToken = default)
    {
       try
       {
-         await using var db = await factory.CreateDbContext();
+         await using var db = await _factory.CreateDbContextAsync(cancellationToken);
+
+         if (!await db.Database.CanConnectAsync(cancellationToken))
+         {
+            return new(false, "Не могу подключиться к базе данных");
+         }
+         _ = await db.Clients.AnyAsync(cancellationToken);
+         return new(true, "Таблица Clients в БД существует");
       }
-      catch
+      catch (Exception ex)
       {
-         
+         return new(false, $"EFCore/SQLite error: {ex.Message}");
       }
    }
 }
