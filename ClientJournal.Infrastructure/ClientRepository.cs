@@ -39,14 +39,40 @@ public class ClientRepository : IClientRepository<Client>
     public async Task UpdateAsync(Client updatedEntity)
     {
         // throw new NotImplementedException();
+        if (string.IsNullOrWhiteSpace(updatedEntity.Name))
+        {
+            throw new ArgumentException("Имя клиента обязательно.");
+        }
+
+        if (updatedEntity.Name.Length > 49)
+        {
+            throw new ArgumentException("Имя клиента должно быть менее 50 символов.");
+        }
+
+        if (string.IsNullOrWhiteSpace(updatedEntity.PhoneNumber))
+        {
+            throw new ArgumentException("Номер телефона клиента обязателен.");
+        }
+
+        if (updatedEntity.PhoneNumber.Length > 19)
+        {
+            throw new ArgumentException("Длинна номера телефона должна быть менее 20 символов.");
+        }
+
+        if ((updatedEntity.Notes != null) && (updatedEntity.Notes.Length > 500))
+        {
+            throw new ArgumentException("Заметка должна быть менее 500 символов.");
+        }
+
+        var db = await _factory.CreateDbContextAsync();
         var existingClient
-            = await GetByIdAsync(updatedEntity.Id);
+            = await db.Clients.FindAsync(updatedEntity.Id);
         if (existingClient == null)
         {
             throw new KeyNotFoundException($"Клиент с id {updatedEntity.Id} не найден");
         }
 
-        var db = await _factory.CreateDbContextAsync();
+        // var db = await _factory.CreateDbContextAsync();
 
         if (existingClient.Name != updatedEntity.Name)
         {
