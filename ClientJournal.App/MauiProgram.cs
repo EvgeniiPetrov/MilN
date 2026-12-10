@@ -21,21 +21,19 @@ namespace ClientJournal.App
             {
                 var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
                 optionsBuilder.UseSqlite($"Data Source={dbPath}");
-                using (var tempContext = new AppDbContext(optionsBuilder.Options))
+                var tempContext = new AppDbContext(optionsBuilder.Options);
+                try
                 {
-                    try
-                    {
-                        // Вызываем здесь (в CreateMauiApp), чтобы гарантировать запуск до сервисов.
-                        tempContext.Database.EnsureCreatedAsync().Wait(); 
-                        Console.WriteLine("DB created success.");
-                    }
-                    catch (Exception ex)
-                    {
-                        // Если ошибка, значит миграция сломана или пакеты не найдены!
-                        Console.WriteLine($"DB creation error: {ex.Message}");
-                        // Здесь можно либо выйти из приложения, либо продолжить с предупреждением.
-                    }
-                }    
+                    // Вызываем здесь (в CreateMauiApp), чтобы гарантировать запуск до сервисов.
+                    tempContext.Database.EnsureCreatedAsync().Wait(); 
+                    Console.WriteLine("DB created success.");
+                }
+                catch (Exception ex)
+                {
+                    // Если ошибка, значит миграция сломана или пакеты не найдены!
+                    Console.WriteLine($"DB creation error: {ex.Message}");
+                    // Здесь можно либо выйти из приложения, либо продолжить с предупреждением.
+                }
             }
             
             // -------------------------------------------------------------

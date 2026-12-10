@@ -16,22 +16,33 @@ public class ClientRepository : IClientRepository<Client>
     public async Task AddAsync(Client  value)
     {
         // throw new NotImplementedException();
-        var db  =await  _factory.CreateDbContextAsync();
-        await db.Clients.AddAsync(value);
-        await db.SaveChangesAsync();
+        {
+            await using var db  = await _factory.CreateDbContextAsync();
+            try
+            {
+                await db.Clients.AddAsync(value);
+                await db.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new($"Ошибка при обращении к БД {ex.Message}");
+            }
+
+        }
+        
     }
 
     public async Task<Client?> GetByIdAsync(int value)
     {
         // throw new NotImplementedException();
-        var db = await _factory.CreateDbContextAsync();
+        await using var db = await _factory.CreateDbContextAsync();
         return await db.Clients.AsNoTracking().FirstOrDefaultAsync(x => x.Id == value);
     }
 
     public async Task<List<Client>> GetAllAsync()
     {
         // throw new NotImplementedException();
-        var db = await _factory.CreateDbContextAsync();
+        await using var db = await _factory.CreateDbContextAsync();
         return await db.Clients.AsNoTracking().OrderBy(x => x.Name).ToListAsync();
 
     }
@@ -64,7 +75,7 @@ public class ClientRepository : IClientRepository<Client>
             throw new ArgumentException("Заметка должна быть менее 500 символов.");
         }
 
-        var db = await _factory.CreateDbContextAsync();
+        await using var db = await _factory.CreateDbContextAsync();
         var existingClient
             = await db.Clients.FindAsync(updatedEntity.Id);
         if (existingClient == null)
