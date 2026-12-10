@@ -1,4 +1,6 @@
 ﻿using ClientJournal.Infrastructure;
+using ClientJournal.Core;
+using ClientJournal.Core.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
@@ -13,7 +15,7 @@ namespace ClientJournal.App
             Console.WriteLine(dbPath);
             if (File.Exists(dbPath))
             {
-                Console.WriteLine($"DF file already exists: {dbPath} ");
+                Console.WriteLine($"DB file already exists: {dbPath} ");
             }
             else
             {
@@ -41,6 +43,7 @@ namespace ClientJournal.App
             builder.Services.AddDbContextFactory<AppDbContext>(options
                 => options.UseSqlite($"Data Source = {dbPath}"));
             builder.Services.AddTransient<DatabaseHealthService>();
+            builder.Services.AddTransient<IClientRepository<Client>, ClientRepository>();  
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>

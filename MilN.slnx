@@ -4,5 +4,4 @@
   </Project>
   <Project Path="ClientJournal.Core/ClientJournal.Core.csproj" />
   <Project Path="ClientJournal.Infrastructure/ClientJournal.Infrastructure.csproj" />
-  <Project Path="ClientJournal.MigrationHost/ClientJournal.MigrationHost.csproj" />
 </Solution>
