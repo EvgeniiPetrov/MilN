@@ -1,0 +1,61 @@
+﻿@page "/clients/new"
+@using ClientJournal.Core
+@using ClientJournal.Core.Interfaces
+@inject IClientRepository<Client> Repository
+@inject NavigationManager Navigation
+
+<h1>Новый клиент</h1>
+
+<EditForm Model="@_client" OnValidSubmit="@SaveAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    
+    <label>Имя</label>
+    <InputText @bind-Value="_client.Name" />
+    
+    <label>Номер Телефона</label>
+    <InputText @bind-Value="_client.PhoneNumber" />
+    
+    <button type="submit" disabled="@_isSaving">Сохранить</button>
+</EditForm>
+
+<div>
+    <button type = "submit" onclick="@NavigateToHome">На главную</button>
+</div>
+
+
+@code
+{
+    
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/");
+    }
+    
+    private Client _client = new() { Name = "", PhoneNumber = "" };
+    private bool _isSaving;
+    private string? _error;
+
+    private async Task SaveAsync()
+    {
+        if (_isSaving) return;
+
+        _isSaving = true;
+        _error = null;
+
+        try
+        {
+            await Repository.AddAsync(_client);
+            Navigation.NavigateTo("/clients");
+        }
+        catch (Exception ex)
+        {
+            _error = $"Не удалось сохранить клиента {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+}
