@@ -1,0 +1,30 @@
+﻿@page "/clients"
+@using ClientJournal.Core
+@using ClientJournal.Core.Interfaces
+@inject IClientRepository<Client> Repository
+
+<h1>Клиенты</h1>
+
+@if (_clients is null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    @foreach (var client in _clients)
+    {
+        <p>@client.Name - @client.PhoneNumber </p>
+    }
+}
+
+
+
+@code{
+    private List<Client> _clients;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        _clients = await Repository.GetAllAsync();
+    }
+
+}
