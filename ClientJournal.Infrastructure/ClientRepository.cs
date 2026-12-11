@@ -60,7 +60,11 @@ public class ClientRepository : IClientRepository<Client>
     {
         // throw new NotImplementedException();
         await using var db = await _factory.CreateDbContextAsync();
-        return await db.Clients.AsNoTracking().FirstOrDefaultAsync(x => x.Id == value);
+        return await 
+            db
+                .Clients
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == value);
     }
 
     public async Task<List<Client>> GetAllAsync()
