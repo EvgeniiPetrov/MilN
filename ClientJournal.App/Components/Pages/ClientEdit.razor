@@ -1,0 +1,124 @@
+﻿@page "/clients/edit/{ClientId:int}"
+@using ClientJournal.Core
+@using ClientJournal.Core.Interfaces
+@inject IClientRepository<Client> Repository
+@inject NavigationManager Navigation
+
+<h1>Изменить пользователя</h1>
+
+<EditForm Model="@_client" OnValidSubmit="@HandleSave">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    
+    <label>Имя:</label>
+    <InputText @bind-Value="_client.Name"></InputText>
+    
+    <label>Номер телефона</label>
+    <InputText @bind-Value="_client.PhoneNumber"></InputText>
+    
+    <label>Дата рождения</label>
+    <InputDate @bind-Value="_client.DateOfBirth"></InputDate>
+    
+    <label>Заметки</label>
+    <InputTextArea @bind-Value="_client.Notes"></InputTextArea>
+    <label>Согласие на получение СМС</label>
+    <InputCheckbox @bind-Value="_client.SmsConsent"></InputCheckbox>
+    
+    @* TODO При нажатии кнопки "назад" БД все отслеживает и сохраняет. Разобраться. *@
+    <button @onclick="CanselEdit">Назад</button>
+    @* TODO разобраться со сбросом - очищает все полностью *@
+    <button type="reset">Сбросить</button>
+    <button type="submit" disabled="@_isSaving">Сохранить</button>    
+</EditForm>
+
+
+
+
+
+@code
+{
+    [Parameter]
+    public int ClientId { get; set; }
+    
+    private Client _client = new()
+    {
+        Name = "",
+        PhoneNumber = "",
+        DateOfBirth = new DateTime(),
+        SmsConsent = false,
+        Notes = "",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadClientData();
+    }
+
+    private async Task LoadClientData()
+    {
+        try
+        {
+            var clientFromDb = await Repository.GetByIdAsync(ClientId);
+            if (clientFromDb != null)
+            {
+                _client = clientFromDb;
+            }
+            else
+            {
+                throw new ArgumentException($"Клиент с id {ClientId}  не найден");
+            }
+            
+            
+        }
+        catch (Exception ex)
+        {
+            _error = $"Ошибка получения данных клиента из БД при редактировании: {ex.Message} ";
+            throw new ArgumentException(_error);
+        }
+    }
+
+    private async Task HandleSave()
+    {
+        if (_isSaving || _error != null) return;
+
+        try
+        {
+            await Repository.UpdateAsync(_client);
+            Navigation.NavigateTo("/clients");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+            throw new ($"Ошибка при обновлении отредактированного клиента: {ex.Message}");
+        }
+    }
+    
+    private bool _isSaving;
+    private string? _error;
+
+    private async Task UpdateAsync()
+    {
+        if (_isSaving) return;
+
+        _isSaving = true;
+        _error = null;
+
+        try
+        {
+            await Repository.AddAsync(_client);
+            Navigation.NavigateTo("/clients");
+        }
+        catch (Exception ex)
+        {
+            _error = $"Не удалось сохранить клиента {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+    
+    private void CanselEdit(){ Navigation.NavigateTo("/clients");}
+    
+    
+}
