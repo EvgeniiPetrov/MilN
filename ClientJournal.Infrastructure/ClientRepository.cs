@@ -71,7 +71,10 @@ public class ClientRepository : IClientRepository<Client>
     {
         // throw new NotImplementedException();
         await using var db = await _factory.CreateDbContextAsync();
-        return await db.Clients.AsNoTracking().OrderBy(x => x.Name).ToListAsync();
+        return await 
+            db
+                .Clients
+                .AsNoTracking().OrderBy(x => x.Name).ToListAsync();
 
     }
 
