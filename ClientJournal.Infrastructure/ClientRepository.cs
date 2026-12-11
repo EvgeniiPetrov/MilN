@@ -55,9 +55,9 @@ public class ClientRepository : IClientRepository<Client>
             throw new ArgumentException("Имя клиента обязательно.");
         }
 
-        if (updatedEntity.Name.Length > 49)
+        if (updatedEntity.Name.Length > 50)
         {
-            throw new ArgumentException("Имя клиента должно быть менее 50 символов.");
+            throw new ArgumentException("Имя клиента должно быть не более 50 символов.");
         }
 
         if (string.IsNullOrWhiteSpace(updatedEntity.PhoneNumber))
@@ -65,14 +65,14 @@ public class ClientRepository : IClientRepository<Client>
             throw new ArgumentException("Номер телефона клиента обязателен.");
         }
 
-        if (updatedEntity.PhoneNumber.Length > 19)
+        if (updatedEntity.PhoneNumber.Length > 20)
         {
-            throw new ArgumentException("Длинна номера телефона должна быть менее 20 символов.");
+            throw new ArgumentException("Длинна номера телефона должна быть не более 20 символов.");
         }
 
         if ((updatedEntity.Notes != null) && (updatedEntity.Notes.Length > 500))
         {
-            throw new ArgumentException("Заметка должна быть менее 500 символов.");
+            throw new ArgumentException("Заметка должна быть равна или менее 500 символов.");
         }
 
         await using var db = await _factory.CreateDbContextAsync();
