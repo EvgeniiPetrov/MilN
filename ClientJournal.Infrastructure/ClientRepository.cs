@@ -17,6 +17,30 @@ public class ClientRepository : IClientRepository<Client>
     {
         // throw new NotImplementedException();
         {
+            if (string.IsNullOrWhiteSpace(value.Name))
+            {
+                throw new ArgumentException("Имя клиента обязательно.");
+            }
+
+            if (value.Name.Length > 50)
+            {
+                throw new ArgumentException("Имя клиента должно быть не более 50 символов.");
+            }
+
+            if (string.IsNullOrWhiteSpace(value.PhoneNumber))
+            {
+                throw new ArgumentException("Номер телефона клиента обязателен.");
+            }
+
+            if (value.PhoneNumber.Length > 20)
+            {
+                throw new ArgumentException("Длинна номера телефона должна быть не более 20 символов.");
+            }
+
+            if ((value.Notes != null) && (value.Notes.Length > 500))
+            {
+                throw new ArgumentException("Заметка должна быть равна или менее 500 символов.");
+            }
             await using var db  = await _factory.CreateDbContextAsync();
             try
             {
