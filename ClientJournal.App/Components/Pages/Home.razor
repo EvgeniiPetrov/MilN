@@ -1,5 +1,6 @@
 ﻿@page "/"
 @using ClientJournal.Infrastructure
+@inject NavigationManager Navigation
 
 @inject DatabaseHealthService Health
 
@@ -7,8 +8,30 @@
 Welcome to your new app.
 <p>Статус БД: @_statusMessage</p>
 
+<div>
+    @* <button type="submit" onclick="@NavigateToHome">На главную</button> *@
+    <button type="submit" onclick="@NavigateToClients">Клиенты</button>
+    <button type="submit" @onclick="NavigateToNewClient">Создать клиента</button>
+</div>
+
 @code{
 
+    // private void NavigateToHome()
+    // {
+    //     Navigation.NavigateTo("/");
+    // }
+    
+    private void NavigateToClients()
+    {
+        Navigation.NavigateTo("/clients");
+    }
+
+    private void NavigateToNewClient()
+    {
+        Navigation.NavigateTo("/clients/new");
+    }
+    
+    
     private string _statusMessage = "Проверка еще не запущена...";
 
     protected override async Task OnInitializedAsync()

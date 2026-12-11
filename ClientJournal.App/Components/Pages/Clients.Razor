@@ -2,6 +2,7 @@
 @using ClientJournal.Core
 @using ClientJournal.Core.Interfaces
 @inject IClientRepository<Client> Repository
+@inject NavigationManager Navigation
 
 <h1>Клиенты</h1>
 
@@ -16,10 +17,17 @@ else
         <p>@client.Name - @client.PhoneNumber </p>
     }
 }
-
+<div>
+    <button type = "submit" onclick="@NavigateToHome">На главную</button>
+</div>
 
 
 @code{
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/");
+    }
+    
     private List<Client> _clients;
     
     protected override async Task OnInitializedAsync()
