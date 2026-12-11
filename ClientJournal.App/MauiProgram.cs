@@ -21,7 +21,7 @@ namespace ClientJournal.App
             {
                 var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
                 optionsBuilder.UseSqlite($"Data Source={dbPath}");
-                var tempContext = new AppDbContext(optionsBuilder.Options);
+                using var tempContext = new AppDbContext(optionsBuilder.Options);
                 try
                 {
                     // Вызываем здесь (в CreateMauiApp), чтобы гарантировать запуск до сервисов.
