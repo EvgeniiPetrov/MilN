@@ -63,7 +63,7 @@ public class ClientRepository : IClientRepository<Client>
         return await 
             db
                 .Clients
-                .AsNoTracking()
+                // .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.Id == value);
     }
 
