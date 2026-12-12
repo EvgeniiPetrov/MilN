@@ -29,8 +29,8 @@
     <button type="submit" disabled="@_isSaving">Сохранить</button>    
 </EditForm>
 <div>
-    <button @onclick="CanselEdit">Назад</button>
-    <button type="reset">Сбросить</button>
+    <button @onclick="CancelEdit">Назад</button>
+    <button @onclick="ResetForm">Сбросить</button>
 </div>
 @if (!string.IsNullOrEmpty(_error))
 {
@@ -106,11 +106,15 @@
         }
     }
  
-    private void CanselEdit()
+    private void CancelEdit()
     {
         System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Button CancelEdit");
         Navigation.NavigateTo("/clients");
     }
-    
+
+    private async Task ResetForm()
+    {
+        await LoadClientData();
+    }
     
 }
