@@ -49,7 +49,7 @@ public class ClientRepository : IClientRepository<Client>
             }
             catch (Exception ex)
             {
-                throw new($"Ошибка при обращении к БД {ex.Message}");
+                throw new  InvalidOperationException($"Ошибка при обращении к БД {ex.Message}");
             }
 
         }
