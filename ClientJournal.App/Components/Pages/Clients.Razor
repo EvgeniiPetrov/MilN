@@ -25,8 +25,15 @@ else
     <button type = "submit" @onclick="NavigateToHome">На главную</button>
 </div>
 
+@if (!string.IsNullOrEmpty(_error))
+{
+    <p role="alert">{@_error}</p>
+}
+
 
 @code{
+    private string? _error = string.Empty;
+    
     private void NavigateToHome()
     {
         Navigation.NavigateTo("/");
@@ -36,7 +43,16 @@ else
     
     protected override async Task OnInitializedAsync()
     {
-        _clients = await Repository.GetAllAsync();
+        
+        try
+        {
+            _clients = await Repository.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = "Не удалось загрузить данные (Список клиентов). Повторите попытку.";
+            System.Diagnostics.Debug.WriteLine(_error, ex);
+        }
     }
 
     private void ToEdit(int clientId)
