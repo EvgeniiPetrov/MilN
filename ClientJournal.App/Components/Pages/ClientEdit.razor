@@ -24,8 +24,6 @@
     <label>Согласие на получение СМС</label>
     <InputCheckbox @bind-Value="_client.SmsConsent"></InputCheckbox>
     
-    @* TODO При нажатии кнопки "назад" БД все отслеживает и сохраняет. Разобраться. *@
-    @* <button @onclick="CanselEdit">Назад</button> *@
     @* TODO разобраться со сбросом - очищает все полностью *@
     @* <button type="reset">Сбросить</button> *@
     <button type="submit" disabled="@_isSaving">Сохранить</button>    
@@ -43,6 +41,8 @@
 {
     [Parameter]
     public int ClientId { get; set; }
+    private bool _isSaving;
+    private string? _error;
     
     private Client _client = new()
     {
@@ -78,7 +78,8 @@
         catch (Exception ex)
         {
             _error = $"Ошибка получения данных клиента из БД при редактировании: {ex.Message} ";
-            throw new ArgumentException(_error);
+            Console.WriteLine(_error);
+            throw;
         }
     }
 
@@ -86,7 +87,8 @@
     {
         System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Task HandleSave()");
         if (_isSaving || _error != null) return;
-
+        _isSaving = true;
+        
         try
         {
             await Repository.UpdateAsync(_client);
@@ -95,36 +97,14 @@
         catch (Exception ex)
         {
             Console.WriteLine(ex);
-            throw new ($"Ошибка при обновлении отредактированного клиента: {ex.Message}");
-        }
-    }
-    
-    private bool _isSaving;
-    private string? _error;
-
-    private async Task UpdateAsync()
-    {
-        System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Task UpdateAsync()");
-        if (_isSaving) return;
-
-        _isSaving = true;
-        _error = null;
-
-        try
-        {
-            await Repository.AddAsync(_client);
-            Navigation.NavigateTo("/clients");
-        }
-        catch (Exception ex)
-        {
-            _error = $"Не удалось сохранить клиента {ex.Message}";
+            throw;
         }
         finally
         {
             _isSaving = false;
         }
     }
-
+ 
     private void CanselEdit()
     {
         System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Button CancelEdit");
