@@ -6,9 +6,9 @@
 
 <h1>Клиенты</h1>
 
-@if (_clients is null)
+@if (_clients.Count == 0)
 {
-    <p>Загрузка...</p>
+    <p>Клиентов не найдено.</p>
 }
 else
 {
@@ -22,7 +22,7 @@ else
     }
 }
 <div>
-    <button type = "submit" onclick="@NavigateToHome">На главную</button>
+    <button type = "submit" @onclick="NavigateToHome">На главную</button>
 </div>
 
 
