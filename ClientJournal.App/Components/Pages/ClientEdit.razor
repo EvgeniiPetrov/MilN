@@ -97,7 +97,7 @@
         catch (Exception ex)
         {
             _error = "Не удалось сохранить данные (обновление клиента).  Повторите попытку.";
-            System.Diagnostics.Debug.WriteLine(_error);
+            System.Diagnostics.Debug.WriteLine(_error, ex);
             throw;
         }
         finally
