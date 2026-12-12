@@ -25,11 +25,15 @@
     <InputCheckbox @bind-Value="_client.SmsConsent"></InputCheckbox>
     
     @* TODO При нажатии кнопки "назад" БД все отслеживает и сохраняет. Разобраться. *@
-    <button @onclick="CanselEdit">Назад</button>
+    @* <button @onclick="CanselEdit">Назад</button> *@
     @* TODO разобраться со сбросом - очищает все полностью *@
-    <button type="reset">Сбросить</button>
+    @* <button type="reset">Сбросить</button> *@
     <button type="submit" disabled="@_isSaving">Сохранить</button>    
 </EditForm>
+<div>
+    <button @onclick="CanselEdit">Назад</button>
+    <button type="reset">Сбросить</button>
+</div>
 
 
 
@@ -56,6 +60,7 @@
 
     private async Task LoadClientData()
     {
+        System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Task LoadClientData()");
         try
         {
             var clientFromDb = await Repository.GetByIdAsync(ClientId);
@@ -79,6 +84,7 @@
 
     private async Task HandleSave()
     {
+        System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Task HandleSave()");
         if (_isSaving || _error != null) return;
 
         try
@@ -98,6 +104,7 @@
 
     private async Task UpdateAsync()
     {
+        System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Task UpdateAsync()");
         if (_isSaving) return;
 
         _isSaving = true;
@@ -117,8 +124,12 @@
             _isSaving = false;
         }
     }
-    
-    private void CanselEdit(){ Navigation.NavigateTo("/clients");}
+
+    private void CanselEdit()
+    {
+        System.Diagnostics.Debug.WriteLine($" {DateTime.Now}: ClientEdit: Button CancelEdit");
+        Navigation.NavigateTo("/clients");
+    }
     
     
 }
