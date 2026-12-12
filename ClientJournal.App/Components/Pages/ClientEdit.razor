@@ -32,10 +32,10 @@
     <button @onclick="CanselEdit">Назад</button>
     <button type="reset">Сбросить</button>
 </div>
-
-
-
-
+@if (!string.IsNullOrEmpty(_error))
+{
+    <p role="alert">@_error</p>
+}
 
 @code
 {
@@ -96,7 +96,8 @@
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex);
+            _error = "Не удалось сохранить данные (обновление клиента).  Повторите попытку.";
+            System.Diagnostics.Debug.WriteLine(_error);
             throw;
         }
         finally
