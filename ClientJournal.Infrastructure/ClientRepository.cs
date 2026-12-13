@@ -143,8 +143,30 @@ public class ClientRepository : IClientRepository<Client>
         await db.SaveChangesAsync();
     }
 
-    public Task DeleteAsync(int id)
+    public async Task DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        // throw new NotImplementedException();
+        await using var db = await _factory.CreateDbContextAsync();
+        try
+        {
+            var fClient = await db.Clients.FindAsync(id);
+            if (fClient != null)
+            {
+                db.Clients.Remove(fClient);
+                db.SaveChanges();    
+            }
+            else
+            {
+                throw new($"Клиент с id = {id} не найден.");
+            }
+            
+        }
+        catch (Exception ex)
+        {
+            var error = "Ошибка удаления клиента (Client Repository). " 
+                        + "Не возможно удалить клиента, у которого не удалены встречи";
+            System.Diagnostics.Debug.WriteLine(error, ex);
+            throw;
+        }
     }
 }
