@@ -6,29 +6,37 @@
 
 <h1>Изменить пользователя</h1>
 
-<EditForm Model="@_client" OnValidSubmit="@HandleSave">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
-    
-    <label>Имя:</label>
-    <InputText @bind-Value="_client.Name"></InputText>
-    
-    <label>Номер телефона</label>
-    <InputText @bind-Value="_client.PhoneNumber"></InputText>
-    
-    <label>Дата рождения</label>
-    <InputDate @bind-Value="_client.DateOfBirth"></InputDate>
-    
-    <label>Заметки</label>
-    <InputTextArea @bind-Value="_client.Notes"></InputTextArea>
-    <label>Согласие на получение СМС</label>
-    <InputCheckbox @bind-Value="_client.SmsConsent"></InputCheckbox>
-    
-    @* TODO разобраться со сбросом - очищает все полностью *@
-    @* <button type="reset">Сбросить</button> *@
-    <button type="submit" disabled="@_isSaving">Сохранить</button>    
-</EditForm>
 <div>
+    <EditForm 
+        Model="@_client" 
+        OnValidSubmit="@HandleSave">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+            
+        <label>Имя:</label>
+        <InputText @bind-Value="_client.Name"></InputText>
+
+        <label>Номер телефона</label>
+        <InputText @bind-Value="_client.PhoneNumber"></InputText>
+
+        <label>Дата рождения</label>
+        <InputDate @bind-Value="_client.DateOfBirth"></InputDate>
+
+        <label>Заметки</label>
+        <InputTextArea 
+            @bind-Value="_client.Notes"
+            width="100%"></InputTextArea>
+        <label>Согласие на получение СМС</label>
+        <InputCheckbox @bind-Value="_client.SmsConsent"></InputCheckbox>
+        
+        @* TODO разобраться со сбросом - очищает все полностью *@
+        @* <button type="reset">Сбросить</button> *@
+        <button type="submit" disabled="@_isSaving">Сохранить</button>    
+    </EditForm>
+</div>
+
+<div>
+    <button @onclick="RemoveClient">Удалить клиента</button>
     <button @onclick="CancelEdit">Назад</button>
     <button @onclick="ResetForm">Сбросить</button>
 </div>
@@ -36,6 +44,12 @@
 {
     <p role="alert">@_error</p>
 }
+@if (_deleteClient)
+{
+    <p role="dialog">Вы точно хотите удалить данные клиента?</p>
+}
+
+
 
 @code
 {
@@ -43,6 +57,7 @@
     public int ClientId { get; set; }
     private bool _isSaving;
     private string? _error;
+    private bool _deleteClient = false;
     
     private Client _client = new()
     {
@@ -52,7 +67,7 @@
         SmsConsent = false,
         Notes = "",
     };
-
+    
     protected override async Task OnInitializedAsync()
     {
         await LoadClientData();
@@ -115,6 +130,20 @@
     private async Task ResetForm()
     {
         await LoadClientData();
+    }
+
+    private async Task RemoveClient()
+    {
+        if (!_deleteClient)
+        {
+            _deleteClient = true;    
+        }
+        else
+        {
+            await Repository.DeleteAsync(ClientId);
+            Navigation.NavigateTo("/clients");    
+        }
+        
     }
     
 }
