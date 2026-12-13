@@ -153,7 +153,7 @@ public class ClientRepository : IClientRepository<Client>
             if (fClient != null)
             {
                 db.Clients.Remove(fClient);
-                db.SaveChanges();    
+                await db.SaveChangesAsync();    
             }
             else
             {
