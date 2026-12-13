@@ -57,4 +57,9 @@ public sealed class AppointmentRepository
         
         return  newAppointment.Id;
     }
+
+    public async Task FindAllAsync()
+    {
+        throw new NotImplementedException();
+    }
 }
