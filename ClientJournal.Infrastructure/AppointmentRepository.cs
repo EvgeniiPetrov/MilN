@@ -45,7 +45,7 @@ public sealed class AppointmentRepository
 
         var newAppointment = new Appointment
         {
-            Id = clientId,
+            ClientId = clientId,
             Client = _client,
             StartAt = startsAt,
             DurationMin = duration,
