@@ -14,8 +14,8 @@ else
 {
     @foreach (var client in _clients)
     {
-        <div>
-            <div>Имя: @client.Name Контанный телефон: @client.PhoneNumber </div>
+        <div display="flex" flex-direction="row">
+            Имя: @client.Name Контанный телефон: @client.PhoneNumber 
             <button type="button" @onclick='() => ToEdit(client.Id)'>Редактировать</button>
         </div>
         
