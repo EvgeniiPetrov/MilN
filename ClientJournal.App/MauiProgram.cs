@@ -25,7 +25,7 @@ namespace ClientJournal.App
                 try
                 {
                     // Вызываем здесь (в CreateMauiApp), чтобы гарантировать запуск до сервисов.
-                    tempContext.Database.EnsureCreatedAsync().Wait(); 
+                    tempContext.Database.EnsureCreatedAsync(); 
                     Console.WriteLine("DB created success.");
                 }
                 catch (Exception ex)
@@ -41,7 +41,8 @@ namespace ClientJournal.App
             builder.Services.AddDbContextFactory<AppDbContext>(options
                 => options.UseSqlite($"Data Source = {dbPath}"));
             builder.Services.AddTransient<DatabaseHealthService>();
-            builder.Services.AddTransient<IClientRepository<Client>, ClientRepository>();  
+            builder.Services.AddTransient<IClientRepository<Client>, ClientRepository>();
+            // builder.Services.AddTransient<I
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
